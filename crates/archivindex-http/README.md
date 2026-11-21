@@ -1,8 +1,8 @@
 # archivindex-http
 
 Parse stored HTTP/1 messages and extract their bodies without an HTTP client or async runtime.
-The parser reads request and response metadata without changing the original bytes, including
-repeated and folded headers found in archived captures.
+The parser reads request and response metadata without changing the original bytes, and it
+handles the repeated and folded headers found in archived captures.
 
 Body extraction removes chunk framing and trailers while preserving content coding such as gzip.
 Strict framing detects incomplete chunked bodies. An optional inference policy also handles
@@ -14,10 +14,13 @@ or decompress content. For live capture, use
 [`archivindex-http-client`](../archivindex-http-client/), which applies transport limits and records
 complete or truncated exchanges.
 
-See the [Rustdoc reference](https://docs.rs/archivindex-http) for parsing examples and framing
+See the [API documentation](https://docs.rs/archivindex-http) for parsing examples and framing
 policies.
 
 ## License
 
-Licensed under either the [MIT License](LICENSE-MIT) or the
-[Apache License, Version 2.0](LICENSE-APACHE), at your option.
+This crate is licensed under either the [MIT License][mit] or the
+[Apache License, Version 2.0][apache-2.0], at your option.
+
+[apache-2.0]: https://www.apache.org/licenses/LICENSE-2.0
+[mit]: https://opensource.org/license/mit

@@ -11,9 +11,10 @@ responses. This lets archiving tools preserve the sequence that led to a resourc
 | Varnish    | Solve a SHA-256 proof and send trace and bypass cookies |
 | Simply.com | Solve a SHA-256 proof and submit it for clearance       |
 
-Recognition uses a limited set of script expressions without executing JavaScript. Work limits and
-an optional overall deadline bound each sequence. Unsupported or truncated challenges are returned
-as captured responses, so callers can inspect them or choose another approach.
+Challenges are recognized by matching a limited set of script expressions, without running
+JavaScript. Work limits and an optional overall deadline bound each sequence. Unsupported or
+truncated challenges are returned as captured responses, so callers can inspect them or choose
+another approach.
 
 Sessions support optional redirect following and hooks for request preparation and capture
 processing. The recognizers can also be used in an application's own request loop.
@@ -23,8 +24,8 @@ processing. The recognizers can also be used in an application's own request loo
 This is a companion to the Archivindex clients, not a browser automation engine. It handles only
 the listed challenges and cannot answer compressed challenge pages. Its cookie store keeps
 caller-supplied and clearance cookies for exact hosts; it does not implement a general browser
-cookie store or process ordinary `Set-Cookie` responses. Successful fetching does not guarantee
-that a site granted clearance.
+cookie store or process ordinary `Set-Cookie` responses. A successful fetch does not mean that
+the site granted clearance.
 
 The API is synchronous. This crate is not published to crates.io. See the root README for
 [build requirements](../../README.md#development) and for

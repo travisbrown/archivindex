@@ -31,7 +31,7 @@ Archivindex repositories.
 | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | [`archivindex-cli-support`](crates/archivindex-cli-support/)                     | Command-line options, configuration, logging, progress, etc.                     |
 | [`archivindex-http-client`](crates/archivindex-http-client/)                     | HTTP clients that capture request and response messages                          |
-| [`archivindex-http-client-challenge`](crates/archivindex-http-client-challenge/) | Support for HTTP challenges                                                      |
+| [`archivindex-http-client-challenge`](crates/archivindex-http-client-challenge/) | Recognize and answer HTTP interstitial challenges                                |
 | [`archivindex-test-support`](crates/archivindex-test-support/)                   | Test fixtures, property-testing strategies, and [`wiremock`][wiremock] utilities |
 | [`cargo-archivindex-build`](crates/cargo-archivindex-build/)                     | Workspace policy checks and configuration synchronization                        |
 

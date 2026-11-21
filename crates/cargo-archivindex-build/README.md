@@ -23,15 +23,13 @@ Add `--manifest-path /path/to/Cargo.toml` after `check` to inspect another works
 Replace `check` with `sync` to apply automatic fixes. See the [usage guide](USAGE.md) for
 installation as a Cargo subcommand, enforced rules, and exemptions.
 
-The tool also has a Rust library interface, described in [Rustdoc](../../README.md#documentation).
+The tool also has a Rust library interface, described in its
+[API documentation](../../README.md#documentation).
 
 ## License
 
-Licensed under either the [MIT License][mit] or the [Apache License, Version 2.0][apache-2.0], at
-your option; see [LICENSE-MIT][license-mit] and [LICENSE-APACHE][license-apache] for the full
-texts.
+This crate is licensed under either the [MIT License][mit] or the
+[Apache License, Version 2.0][apache-2.0], at your option.
 
 [apache-2.0]: https://www.apache.org/licenses/LICENSE-2.0
-[license-apache]: LICENSE-APACHE
-[license-mit]: LICENSE-MIT
 [mit]: https://opensource.org/license/mit

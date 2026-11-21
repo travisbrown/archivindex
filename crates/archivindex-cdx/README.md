@@ -7,14 +7,14 @@ This crate preserves each format's structure and provides a common entry model f
 consume more than one format.
 
 It supports custom classic CDX legends, CDX server pagination, timestamps with second or millisecond
-precision, and additional fields. CDXJ entries can accommodate incomplete records or require the
-mandatory fields of the CDXJ specification.
+precision, and fields beyond each format's standard set. CDXJ entries can be parsed leniently to
+allow incomplete records, or validated against the fields the CDXJ specification requires.
 
-[`archivindex-surt`](../archivindex-surt/) provides URL keys and canonicalization;
+[`archivindex-surt`](../archivindex-surt/) provides URL keys and canonicalization, and
 [`archivindex-lines`](../archivindex-lines/) provides bounded line reading and error locations.
-This crate supplies the record models rather than file storage or index searching.
+This crate models individual records; it does not store or search index files.
 
-See the [Rustdoc reference](https://docs.rs/archivindex-cdx) for parsing, validation, and conversion
+See the [API documentation](https://docs.rs/archivindex-cdx) for parsing, validation, and conversion
 examples.
 
 ## License

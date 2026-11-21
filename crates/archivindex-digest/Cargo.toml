@@ -1,6 +1,6 @@
 [package]
 name = "archivindex-digest"
-description = "Text encodings shared by fixed-size digest newtypes"
+description = "Encode and decode fixed-size digests as text for archive formats"
 authors.workspace = true
 repository.workspace = true
 keywords = ["digest", "base32", "hex", "web", "archive"]

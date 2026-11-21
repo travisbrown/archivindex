@@ -2,14 +2,14 @@
 
 String deserialization helpers for [Serde][serde], shared by Archivindex data models.
 
-The borrowing helpers retain references to input strings where the format permits, including
-strings inside optional fields and sequences. Serialization remains ordinary string serialization.
-This is useful for parsing many records without allocating every text field.
+The borrowing helpers keep references into the input where the format allows it, even for strings
+inside optional fields and sequences. This lets you parse many records without allocating every
+text field. Serialization is unaffected.
 
-A separate helper connects string deserialization to a type's `FromStr` implementation, with
-errors that describe the expected value.
+Another helper deserializes a string through a type's `FromStr` implementation, with errors that
+describe the expected value.
 
-See the [Rustdoc reference](https://docs.rs/archivindex-serde) for field attributes and examples.
+See the [API documentation](https://docs.rs/archivindex-serde) for field attributes and examples.
 
 ## License
 
