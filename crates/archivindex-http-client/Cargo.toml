@@ -10,7 +10,7 @@ readme = "README.md"
 repository.workspace = true
 keywords = ["http", "client", "capture"]
 categories = ["web-programming::http-client"]
-# The optional observer API requires workspace-level patches in consuming applications.
+# The optional wreq feature requires workspace-level patches in consuming applications.
 publish = false
 
 [lints]

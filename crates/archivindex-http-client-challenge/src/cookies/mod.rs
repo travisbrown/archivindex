@@ -1,8 +1,8 @@
 //! Host-scoped cookies for challenge clearance and caller-supplied values.
 //!
-//! Cookies are scoped to the exact host. This helper does not implement path, expiry, or `Domain`
-//! matching. Cookies marked `Secure`, or supplied for an HTTPS URL, are sent only over HTTPS. It
-//! stores supplied and challenge-clearance cookies. Ordinary `Set-Cookie` responses are ignored.
+//! The jar stores only caller-supplied and challenge-clearance cookies, and ignores ordinary
+//! `Set-Cookie` responses. Cookies are scoped to the exact host, without path, expiry, or `Domain`
+//! matching. Cookies marked `Secure`, or supplied for an HTTPS URL, are sent only over HTTPS.
 //!
 //! [`CookieJar::insert_for`] preloads a cookie for a URL; URLs containing credentials are rejected.
 //! [`CookieJar::merged`] combines stored cookies with request cookies. Request values take

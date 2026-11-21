@@ -76,7 +76,7 @@ impl Recorder {
         self
     }
 
-    /// Set the connection timeout for each resolved address, or lift it with `None`.
+    /// Set the connection timeout for each resolved address, or remove it with `None`.
     #[must_use]
     pub const fn connect_timeout(mut self, timeout: Option<Duration>) -> Self {
         self.connect_timeout = timeout;
@@ -84,7 +84,7 @@ impl Recorder {
         self
     }
 
-    /// Set the timeout for each connection read or write, or lift it with `None`.
+    /// Set the timeout for each connection read or write, or remove it with `None`.
     ///
     /// A read timeout after the head truncates the response instead of failing. Name
     /// resolution is not timed.
@@ -95,7 +95,7 @@ impl Recorder {
         self
     }
 
-    /// Set the maximum captured response length, including the head, or lift it with `None`.
+    /// Set the maximum captured response length, including the head, or remove it with `None`.
     ///
     /// A response that ends exactly at the limit is complete. A head larger than the limit is an
     /// error because it cannot be partially captured.

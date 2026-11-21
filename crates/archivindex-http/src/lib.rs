@@ -21,7 +21,7 @@
 //! complete chunk framing. For archives whose chunk framing may have been removed without updating
 //! the headers, use [`body::entity_body_with_policy`] with
 //! [`Framing::Inferred`](body::Framing::Inferred). That policy can return incomplete framing
-//! unchanged; consult its documentation before using it.
+//! unchanged; read its documentation before relying on it.
 
 pub mod body;
 pub mod message;

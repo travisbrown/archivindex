@@ -157,7 +157,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Test
-        # Keep the HTTP baseline; wreq needs an additional native toolchain.
+        # Skip the wreq feature, which needs CMake and libclang.
         run: >-
           cargo test --locked --workspace --features archivindex-surt/url
 

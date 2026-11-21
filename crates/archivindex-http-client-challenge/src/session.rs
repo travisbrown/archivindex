@@ -112,12 +112,13 @@ impl<C: Client> Session<C> {
 
     /// Fetch with request preparation and exchange observation supplied by the caller.
     ///
-    /// Cookies and a missing `Accept-Encoding: identity` are resolved before preparation. Each
-    /// prepared exchange is observed exactly once before another request is attempted. No cookie
-    /// lock is held during callbacks or network activity. The return value counts followed
-    /// redirects. Verification requests are marked separately so callers can omit representation
-    /// validators. Preparation failures stop the sequence; the observer has already received
-    /// earlier exchanges. Ordinary [`fetch`](Self::fetch) methods collect these exchanges instead.
+    /// Before preparation, stored cookies are merged into the request, and `Accept-Encoding:
+    /// identity` is added unless the request sets `Accept-Encoding`. Each prepared exchange is
+    /// observed exactly once before another request is attempted. No cookie lock is held during
+    /// callbacks or network activity. The return value counts followed redirects. Verification
+    /// requests are marked separately so callers can omit representation validators. Preparation
+    /// failures stop the sequence; the observer has already received earlier exchanges. Ordinary
+    /// [`fetch`](Self::fetch) methods collect these exchanges instead.
     pub fn fetch_with<O: Observer>(
         &self,
         request: Request<'_>,

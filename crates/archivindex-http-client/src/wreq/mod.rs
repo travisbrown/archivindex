@@ -140,14 +140,15 @@ impl WreqClient {
         Ok(self)
     }
 
-    /// Bound connecting, including DNS and TLS, or remove the bound with `None`.
+    /// Set the timeout for connecting, including DNS and TLS, or remove it with `None`.
     #[must_use]
     pub const fn connect_timeout(mut self, timeout: Option<Duration>) -> Self {
         self.connect_timeout = timeout;
         self
     }
 
-    /// Bound idle exchange progress after connecting, or remove the bound with `None`.
+    /// Set how long the exchange may go without progress after connecting, or remove the limit
+    /// with `None`.
     ///
     /// HTTP/2 connection control traffic does not count as response progress.
     #[must_use]
@@ -156,7 +157,8 @@ impl WreqClient {
         self
     }
 
-    /// Bound captured response bytes, including the final head and transfer framing.
+    /// Set the maximum captured response length, including the final head and transfer framing,
+    /// or remove it with `None`.
     ///
     /// HTTP/2 counts the reconstructed message, not binary connection traffic.
     #[must_use]

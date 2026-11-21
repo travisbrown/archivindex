@@ -70,7 +70,7 @@ impl ReqwestClient {
         }
     }
 
-    /// Set a SOCKS5 proxy, or disable proxying with `None`.
+    /// Set a SOCKS5 proxy, or use direct connections with `None`.
     ///
     /// Use `socks5://` to resolve the target locally or `socks5h://` to have the proxy resolve it.
     /// Both accept optional username and password credentials. Environment proxy settings are
@@ -96,7 +96,7 @@ impl ReqwestClient {
         self
     }
 
-    /// Set the timeout for connecting, including DNS and TLS, or disable it with `None`.
+    /// Set the timeout for connecting, including DNS and TLS, or remove it with `None`.
     #[must_use]
     pub const fn connect_timeout(mut self, timeout: Option<Duration>) -> Self {
         self.connect_timeout = timeout;
@@ -104,7 +104,7 @@ impl ReqwestClient {
         self
     }
 
-    /// Set the timeout for each wait on the response, or disable it with `None`.
+    /// Set the timeout for each wait on the response, or remove it with `None`.
     ///
     /// One wait covers sending the request and receiving the response head, connecting
     /// included. Every later wait is for the next piece of the body.
@@ -115,7 +115,7 @@ impl ReqwestClient {
         self
     }
 
-    /// Set the maximum captured response length, including the head, or lift it with `None`.
+    /// Set the maximum captured response length, including the head, or remove it with `None`.
     ///
     /// The limit counts the reconstructed head and transfer framing. A response that ends exactly
     /// at the limit is complete. A head larger than the limit is an error because it cannot be
