@@ -7,8 +7,8 @@ with its source name and line number. Parsers can attach a short excerpt to an e
 copying every successful line, and a configurable size limit bounds memory use for oversized
 records.
 
-The crate wraps a buffered reader and handles blank lines, but leaves record parsing to the caller.
-The models in [`archivindex-cdx`](../archivindex-cdx/) are one example of such a parser.
+The crate wraps a buffered reader and handles blank lines. Callers supply a record parser, such as
+one of the parsers in [`archivindex-cdx`](../archivindex-cdx/).
 
 See the [API documentation](https://docs.rs/archivindex-lines) for line-reading and error-reporting
 examples.

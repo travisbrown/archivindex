@@ -32,9 +32,11 @@ pub enum Error {
 ///
 /// Use [`crate::Entry::try_from`] to work with the shared model across CDX formats. This conversion
 /// validates `redirect`, `robotflags` (or `meta`), and `orig.*` properties and moves them from
-/// [`Fields::extra`] into the shared fields. Null and `-` values are read as absent, as are
-/// negative original lengths, and `robotflags` takes precedence over `meta`. Original lengths and
-/// offsets accept integer JSON numbers or decimal strings. Other properties keep their JSON values.
+/// [`Fields::extra`] into the shared fields. Other properties keep their JSON values.
+///
+/// For these shared properties, null and `-` values are read as absent. Negative original lengths
+/// are also absent. When both flags are present, `robotflags` takes precedence over `meta`.
+/// Original lengths and offsets accept integer JSON numbers or decimal strings.
 ///
 /// By default, [`Entry`] uses [`Fields`], which allows standard fields to be missing.
 /// Use [`ConformingEntry`] to require all seven mandatory CDXJ 0.1.0 fields. In both cases,

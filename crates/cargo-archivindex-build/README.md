@@ -23,8 +23,8 @@ Add `--manifest-path /path/to/Cargo.toml` after `check` to inspect another works
 Replace `check` with `sync` to apply automatic fixes. See the [usage guide](USAGE.md) for
 installation as a Cargo subcommand, enforced rules, and exemptions.
 
-The tool also has a Rust library interface, described in its
-[API documentation](../../README.md#documentation).
+The tool also has a Rust library interface. See the root README for
+[instructions to build its API documentation](../../README.md#documentation).
 
 ## License
 

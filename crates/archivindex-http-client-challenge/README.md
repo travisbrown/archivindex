@@ -27,10 +27,9 @@ caller-supplied and clearance cookies for exact hosts; it does not implement a g
 cookie store or process ordinary `Set-Cookie` responses. A successful fetch does not mean that
 the site granted clearance.
 
-The API is synchronous. This crate is not published to crates.io. See the root README for
-[build requirements](../../README.md#development) and for
-[building the API documentation](../../README.md#documentation), which covers usage and session
-behavior.
+The API is synchronous. This crate is not published to crates.io. The root README lists the
+[build requirements](../../README.md#development) and explains
+[how to build the API documentation](../../README.md#documentation) for usage and session behavior.
 
 ## License
 

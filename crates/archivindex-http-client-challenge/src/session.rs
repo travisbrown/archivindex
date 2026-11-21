@@ -113,7 +113,7 @@ impl<C: Client> Session<C> {
     /// Fetch with request preparation and exchange observation supplied by the caller.
     ///
     /// Before preparation, stored cookies are merged into the request, and `Accept-Encoding:
-    /// identity` is added unless the request sets `Accept-Encoding`. Each prepared exchange is
+    /// identity` is added unless the request sets `Accept-Encoding`. Each captured exchange is
     /// observed exactly once before another request is attempted. No cookie lock is held during
     /// callbacks or network activity. The return value counts followed redirects. Verification
     /// requests are marked separately so callers can omit representation validators. Preparation

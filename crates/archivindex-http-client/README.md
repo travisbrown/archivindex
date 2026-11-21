@@ -33,9 +33,9 @@ The `wreq` feature requires a native build toolchain and matching dependency for
 capture hooks. See [build instructions and dependency patches](BUILDING.md). Browser emulation does
 not guarantee access to a site.
 
-This crate is not published to crates.io. See the root README for
-[build requirements](../../README.md#development) and for
-[building the API documentation](../../README.md#documentation), which covers usage and examples.
+This crate is not published to crates.io. The root README lists the
+[build requirements](../../README.md#development) and explains
+[how to build the API documentation](../../README.md#documentation) for usage and examples.
 
 ## License
 
