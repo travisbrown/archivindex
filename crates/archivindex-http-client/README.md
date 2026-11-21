@@ -33,9 +33,9 @@ The `wreq` feature requires a native build toolchain and matching dependency for
 capture hooks. See [build instructions and dependency patches](BUILDING.md). Browser emulation does
 not guarantee access to a site.
 
-This crate is not published to crates.io. See the
-[workspace requirements](../../README.md#development) and
-[build the Rustdoc reference](../../README.md#documentation) for API usage and examples.
+This crate is not published to crates.io. See the root README for
+[build requirements](../../README.md#development) and for
+[building the API documentation](../../README.md#documentation), which covers usage and examples.
 
 ## License
 

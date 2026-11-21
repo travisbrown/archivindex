@@ -39,8 +39,7 @@ impl<C: Client> Session<C> {
     ///
     /// The default is zero. Redirects and challenge answers have separate counters, and neither
     /// resets the deadline. Unusable locations and redirects past the limit end the sequence with
-    /// the response retained. Method and header changes follow
-    /// [`redirect_request`].
+    /// the response retained. Method and header changes follow [`redirect_request`].
     #[must_use]
     pub const fn max_redirects(mut self, maximum: usize) -> Self {
         self.max_redirects = maximum;
@@ -63,9 +62,9 @@ impl<C: Client> Session<C> {
 
     /// Fetch with an optional overall deadline, retaining completed exchanges on failure.
     ///
-    /// The same deadline applies to every request and proof search in the sequence. Passing
-    /// `None` is equivalent to [`fetch`](Self::fetch); the client's configured timeouts still apply.
-    /// If proof solving exceeds the deadline, the error retains the challenge capture.
+    /// The same deadline applies to every request and proof search in the sequence. Passing `None`
+    /// is equivalent to [`fetch`](Self::fetch); the client's configured timeouts still apply. If
+    /// proof solving exceeds the deadline, the error retains the challenge capture.
     ///
     /// ```no_run
     /// use std::time::{Duration, Instant};
@@ -115,10 +114,10 @@ impl<C: Client> Session<C> {
     ///
     /// Cookies and a missing `Accept-Encoding: identity` are resolved before preparation. Each
     /// prepared exchange is observed exactly once before another request is attempted. No cookie
-    /// lock is held during callbacks or network activity. The return value counts followed redirects.
-    /// Verification requests are marked separately so callers can omit representation validators.
-    /// Preparation failures stop the sequence; the observer has already received earlier exchanges.
-    /// Ordinary [`fetch`](Self::fetch) methods collect these exchanges instead.
+    /// lock is held during callbacks or network activity. The return value counts followed
+    /// redirects. Verification requests are marked separately so callers can omit representation
+    /// validators. Preparation failures stop the sequence; the observer has already received
+    /// earlier exchanges. Ordinary [`fetch`](Self::fetch) methods collect these exchanges instead.
     pub fn fetch_with<O: Observer>(
         &self,
         request: Request<'_>,

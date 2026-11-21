@@ -93,10 +93,9 @@ impl From<Error> for std::io::Error {
 ///
 /// By default its unique temporary name ends in `.tmp`, so programs reading the directory can
 /// ignore or clean up unfinished files. Use [`Self::with_partial_path`] or
-/// [`Self::with_partial_suffix`] to choose a name yourself.
-/// No constructor truncates an existing temporary file. On Unix, newly created files have
-/// owner-only permissions, which the published file keeps unless you call
-/// [`Self::set_permissions`].
+/// [`Self::with_partial_suffix`] to choose a name yourself. No constructor truncates an existing
+/// temporary file. On Unix, newly created files have owner-only permissions, which the published
+/// file keeps unless you call [`Self::set_permissions`].
 #[derive(Debug)]
 pub struct Publication {
     temporary: NamedTempFile,
@@ -183,9 +182,10 @@ impl Publication {
     ///
     /// This disables automatic deletion; it does not flush external buffers, finish encoders, or
     /// synchronize the partial file. Retained output may be incomplete and is not guaranteed to
-    /// survive a system crash or power loss. To handle Ctrl-C, stop writing and drop the publication
-    /// without calling [`publish`](Self::publish). Abrupt process termination also leaves the file
-    /// behind. Creating another partial file at the same path fails without overwriting it.
+    /// survive a system crash or power loss. To handle Ctrl-C, stop writing and drop the
+    /// publication without calling [`publish`](Self::publish). Abrupt process termination also
+    /// leaves the file behind. Creating another partial file at the same path fails without
+    /// overwriting it.
     ///
     /// ```
     /// use std::io::Write;

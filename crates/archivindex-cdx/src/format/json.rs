@@ -225,7 +225,7 @@ impl<'a, 'de: 'a> serde::Deserialize<'de> for EntryList<'a> {
         Document::deserialize(deserializer)?
             .into_entries()
             .map_err(|error| match std::error::Error::source(&error) {
-                // A deserializer error keeps only a message, so the message must include the source.
+                // A deserializer error keeps only a message, so include the source in it.
                 Some(source) => serde::de::Error::custom(format_args!("{error}: {source}")),
                 None => serde::de::Error::custom(error),
             })

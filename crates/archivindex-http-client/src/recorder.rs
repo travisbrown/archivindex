@@ -9,11 +9,10 @@
 //! or one whose final transfer coding is not `chunked`, ends when the connection closes.
 //!
 //! [`max_response_length`](Recorder::max_response_length) limits captured response bytes. After a
-//! complete head, a size limit, disconnect, or read timeout returns a truncated response.
-//! Before that point, failures return an error. [`Recorder::new`] sets [`DEFAULT_TIMEOUT`] per
-//! connection step and [`DEFAULT_MAX_RESPONSE_LENGTH`] per response. Timeout and size setters
-//! accept `None` to remove their bounds. [`Client::fetch_with_deadline`] adds a deadline, excluding DNS
-//! resolution.
+//! complete head, a size limit, disconnect, or read timeout returns a truncated response. Before
+//! that point, failures return an error. [`Recorder::new`] sets [`DEFAULT_TIMEOUT`] per connection
+//! step and [`DEFAULT_MAX_RESPONSE_LENGTH`] per response. Timeout and size setters accept `None` to
+//! remove their bounds. [`Client::fetch_with_deadline`] adds a deadline, excluding DNS resolution.
 
 use std::io::{ErrorKind, Read, Write};
 use std::net::{TcpStream, ToSocketAddrs};
@@ -96,11 +95,10 @@ impl Recorder {
         self
     }
 
-    /// Set the maximum captured response length, including the head, or lift it with
-    /// `None`.
+    /// Set the maximum captured response length, including the head, or lift it with `None`.
     ///
-    /// A response that ends exactly at the limit is complete. A head larger than the
-    /// limit is an error because it cannot be partially captured.
+    /// A response that ends exactly at the limit is complete. A head larger than the limit is an
+    /// error because it cannot be partially captured.
     #[must_use]
     pub const fn max_response_length(mut self, length: Option<u64>) -> Self {
         self.max_response_length = length;

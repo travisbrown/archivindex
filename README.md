@@ -69,9 +69,9 @@ cargo test --locked --workspace --all-features
 
 ## Documentation
 
-Each crate's Rustdoc contains API usage, examples, and behavior guarantees. The published crates'
-documentation is on docs.rs, linked from the table above. Build the complete reference, including
-the unpublished crates, locally with:
+Each crate's API documentation includes usage examples. The published crates' documentation is on
+docs.rs, linked from the table above. To build the documentation for every crate locally, including
+the unpublished ones:
 
 ```console
 RUSTDOCFLAGS="-D warnings" cargo doc --locked --workspace --all-features --no-deps
@@ -89,7 +89,6 @@ the [Apache License, Version 2.0][apache-2.0], at your option; see [LICENSE-MIT]
 [LICENSE-APACHE][license-apache] for the full texts.
 
 [apache-2.0]: https://www.apache.org/licenses/LICENSE-2.0
-[archivindex]: https://github.com/travisbrown/archivindex
 [archivindex-wacz]: https://github.com/travisbrown/archivindex-wacz
 [archivindex-warc]: https://github.com/travisbrown/archivindex-warc
 [archivindex-wbm]: https://github.com/travisbrown/archivindex-wbm

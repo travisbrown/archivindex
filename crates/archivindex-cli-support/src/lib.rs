@@ -1,7 +1,7 @@
 //! Common behavior for Archivindex command-line tools.
 //!
-//! These helpers provide shared verbosity flags, logging, progress indicators, and exit statuses.
-//! They also load configuration files, format counts, and help commands handle interrupt signals.
+//! These helpers cover verbosity flags, logging, progress indicators, exit statuses, configuration
+//! files, count formatting, and interrupt signals.
 
 pub mod config;
 pub mod progress;

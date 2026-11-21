@@ -1,8 +1,8 @@
 //! A capture client built on `reqwest`.
 //!
 //! [`ReqwestClient`] performs an HTTP/1.1 exchange with `reqwest` and reconstructs both messages
-//! from the parts `reqwest` exposes, so its exchanges have [`Fidelity::Reconstructed`]. Use
-//! the [`Recorder`](crate::recorder::Recorder) when the captured bytes must be the ones that crossed
+//! from the parts `reqwest` exposes, so its exchanges have [`Fidelity::Reconstructed`]. Use the
+//! [`Recorder`](crate::recorder::Recorder) when the captured bytes must be the ones that crossed
 //! the connection.
 //!
 //! The request is reconstructed from the parts given to `reqwest`, after URL normalization and
@@ -115,12 +115,11 @@ impl ReqwestClient {
         self
     }
 
-    /// Set the maximum captured response length, including the head, or lift it with
-    /// `None`.
+    /// Set the maximum captured response length, including the head, or lift it with `None`.
     ///
-    /// The limit counts the reconstructed head and transfer framing. A response that
-    /// ends exactly at the limit is complete. A head larger than the limit is an error
-    /// because it cannot be partially captured.
+    /// The limit counts the reconstructed head and transfer framing. A response that ends exactly
+    /// at the limit is complete. A head larger than the limit is an error because it cannot be
+    /// partially captured.
     #[must_use]
     pub const fn max_response_length(mut self, length: Option<u64>) -> Self {
         self.max_response_length = length;

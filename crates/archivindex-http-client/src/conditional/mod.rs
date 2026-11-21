@@ -30,8 +30,8 @@ pub enum Variance {
     /// The stored representation cannot be selected by request header fields.
     ///
     /// Either the response declared `Vary: *`, or it named selecting fields whose values in the
-    /// originating request are unknown or unreadable. These cannot be matched, so state stored under
-    /// this variance is never reused for revalidation.
+    /// originating request are unknown or unreadable. These cannot be matched, so state stored
+    /// under this variance is never reused for revalidation.
     Unselectable,
     /// The response named selecting fields, recorded with the originating request's values.
     Selected(SelectingHeaders),
@@ -44,8 +44,8 @@ impl Variance {
     /// Record the variance a response declared, resolved against the request that produced it.
     ///
     /// `vary` is the response's `Vary` field value, absent when the response declares none. `field`
-    /// returns the request's value for a lowercase field name, or `Ok(None)` when the request sent no
-    /// such field; a field that was not sent is distinct from one sent empty. A field sent as
+    /// returns the request's value for a lowercase field name, or `Ok(None)` when the request sent
+    /// no such field; a field that was not sent is distinct from one sent empty. A field sent as
     /// several lines is resolved as their combined value, using `; ` for `Cookie` and `, ` for
     /// fields allowing comma-separated values. Values are compared as sent; differences in
     /// whitespace or list order prevent a match even when the values are equivalent.

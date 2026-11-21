@@ -64,7 +64,7 @@ impl Tap {
             && status != StatusCode::NO_CONTENT
             && status != StatusCode::NOT_MODIFIED
         {
-            // Chunked framing permits streaming limits and trailers without changing content coding.
+            // Chunked framing allows streaming limits and trailers, and keeps content coding.
             headers.remove(header::CONTENT_LENGTH);
             headers.insert(
                 header::TRANSFER_ENCODING,

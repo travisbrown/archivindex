@@ -5,8 +5,9 @@
 //! stores supplied and challenge-clearance cookies. Ordinary `Set-Cookie` responses are ignored.
 //!
 //! [`CookieJar::insert_for`] preloads a cookie for a URL; URLs containing credentials are rejected.
-//! [`CookieJar::merged`] combines stored cookies with request cookies. Request values take precedence
-//! over stored values with the same name, and multiple fields are combined into one `Cookie` field.
+//! [`CookieJar::merged`] combines stored cookies with request cookies. Request values take
+//! precedence over stored values with the same name, and multiple fields are combined into one
+//! `Cookie` field.
 
 use std::collections::HashMap;
 

@@ -144,7 +144,8 @@ impl<'a> Header<'a> {
 
     /// Construct an entry from values in legend order.
     ///
-    /// The number of values must match the legend. Values cannot contain the delimiter or line breaks.
+    /// The number of values must match the legend. Values cannot contain the delimiter or line
+    /// breaks.
     pub fn entry<'b>(&self, values: Vec<Cow<'b, str>>) -> Result<Entry<'b>, Error> {
         self.check_values(&values)?;
         Ok(Entry { values })

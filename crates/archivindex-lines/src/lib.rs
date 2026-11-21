@@ -1,8 +1,8 @@
 //! Read lines with size limits and source locations for errors.
 //!
-//! [`Lines`] reads UTF-8 lines and tracks their source name and line number for error reporting.
-//! It limits line size and removes trailing CR and LF bytes. Blank lines are skipped by default;
-//! use [`Lines::reject_blank_lines`] to reject them. Lines containing other whitespace are not blank.
+//! [`Lines`] reads UTF-8 lines and tracks their source name and line number for error reporting. It
+//! limits line size and removes trailing CR and LF bytes. Blank lines are skipped by default; use
+//! [`Lines::reject_blank_lines`] to reject them. Lines containing other whitespace are not blank.
 //!
 //! Each successful read returns the line's content, source name, and line number, borrowing from
 //! the reader. If parsing fails, use [`LineContextRef::into_excerpt`] to keep the location and an

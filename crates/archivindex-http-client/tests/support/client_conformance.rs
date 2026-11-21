@@ -406,9 +406,9 @@ fn a_passed_deadline_fails_before_connecting() {
     ));
 }
 
-/// A response head that does not arrive in time is a timed-out I/O operation, whether
-/// none or part of it arrived, and whether the I/O timeout or the deadline passed. The error for an
-/// incomplete head would say that the connection ended, which it has not.
+/// A response head that does not arrive in time is a timed-out I/O operation, whether none or part
+/// of it arrived, and whether the I/O timeout or the deadline passed. The error for an incomplete
+/// head would say that the connection ended, which it has not.
 #[test]
 fn a_timeout_before_the_head_is_a_timed_out_operation() {
     for response in [b"".as_slice(), b"HTTP/1.1 200"] {

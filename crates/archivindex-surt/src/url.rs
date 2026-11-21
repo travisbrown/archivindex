@@ -294,7 +294,8 @@ impl<'a> Url<'a> {
     /// enclosed in parentheses. The `/` after the host appears only if the URL had one.
     ///
     /// The user information and fragment are dropped, and the scheme is lowercased. To lowercase
-    /// the rest of the URL as well, first use a canonicalizer such as [`Canonicalizer::COMMON_ONLY`].
+    /// the rest of the URL as well, first use a canonicalizer such as
+    /// [`Canonicalizer::COMMON_ONLY`].
     ///
     /// [Heritrix]: https://github.com/internetarchive/heritrix3
     #[must_use]

@@ -30,11 +30,11 @@ pub enum Error {
 
 /// A CDXJ entry consisting of a key, timestamp, and JSON field object.
 ///
-/// Use [`crate::Entry::try_from`] to work with the shared model across CDX formats. This
-/// conversion validates `redirect`, `robotflags` (or `meta`), and `orig.*` properties and moves
-/// them from [`Fields::extra`] into the shared fields. Null and `-` values are treated as absent;
-/// negative original lengths are also absent. `robotflags` takes precedence over `meta`. Original lengths and offsets accept integer JSON
-/// numbers or decimal strings. Other properties retain their JSON values.
+/// Use [`crate::Entry::try_from`] to work with the shared model across CDX formats. This conversion
+/// validates `redirect`, `robotflags` (or `meta`), and `orig.*` properties and moves them from
+/// [`Fields::extra`] into the shared fields. Null and `-` values are read as absent, as are
+/// negative original lengths, and `robotflags` takes precedence over `meta`. Original lengths and
+/// offsets accept integer JSON numbers or decimal strings. Other properties keep their JSON values.
 ///
 /// By default, [`Entry`] uses [`Fields`], which allows standard fields to be missing.
 /// Use [`ConformingEntry`] to require all seven mandatory CDXJ 0.1.0 fields. In both cases,
@@ -149,8 +149,8 @@ impl<'a> TryFrom<&Entry<'a>> for ConformingEntry<'a> {
 /// The JSON object in a CDXJ entry, allowing standard fields to be missing.
 ///
 /// Numeric fields accept JSON numbers and decimal strings. They are written as strings to match
-/// common CDXJ indexers. A `-` value for an optional standard field is read as absent, as in classic
-/// CDX. Unrecognized properties are preserved.
+/// common CDXJ indexers. A `-` value for an optional standard field is read as absent, as in
+/// classic CDX. Unrecognized properties are preserved.
 #[derive(Clone, Debug, Eq, PartialEq, serde::Deserialize, serde::Serialize)]
 pub struct Fields<'a> {
     /// The original URL.
@@ -373,9 +373,8 @@ pub enum ConformanceError {
 impl Fields<'_> {
     /// Check that required CDXJ 0.1.0 fields are present and extension names are not reserved.
     ///
-    /// URL and digest strings are not parsed.
-    /// Use [`Entry::validate`] to check the key as well, or [`ConformingFields::try_from`] to retain
-    /// a conforming field object.
+    /// URL and digest strings are not parsed. Use [`Entry::validate`] to check the key as well, or
+    /// [`ConformingFields::try_from`] to retain a conforming field object.
     pub fn validate(&self) -> Result<(), ConformanceError> {
         let mut missing = Vec::new();
         if self.digest.is_none() {

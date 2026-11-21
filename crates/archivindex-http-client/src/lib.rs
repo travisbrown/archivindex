@@ -43,13 +43,13 @@
 //! # Limits and timeouts
 //!
 //! Connection and I/O timeouts default to [`DEFAULT_TIMEOUT`], and the response size limit to
-//! [`DEFAULT_MAX_RESPONSE_LENGTH`]. Setters accept `None` to remove a bound. The response limit counts
-//! captured bytes, including the final head and generated framing in reconstructed messages. Each
-//! head also has a separate 64 KiB limit. Interim responses are discarded and do not consume the
-//! final response limit. A response ending exactly at its limit is complete.
+//! [`DEFAULT_MAX_RESPONSE_LENGTH`]. Setters accept `None` to remove a bound. The response limit
+//! counts captured bytes, including the final head and generated framing in reconstructed messages.
+//! Each head also has a separate 64 KiB limit. Interim responses are discarded and do not consume
+//! the final response limit. A response ending exactly at its limit is complete.
 //!
-//! Before a complete final head arrives, a timeout or disconnect returns an error. Afterward, a size
-//! limit, timeout, or disconnect returns the captured prefix with [`Exchange::truncated`] set.
+//! Before a complete final head arrives, a timeout or disconnect returns an error. Afterward, a
+//! size limit, timeout, or disconnect returns the captured prefix with [`Exchange::truncated`] set.
 //! Malformed framing remains an error.
 //!
 //! | Client | Connection timeout | I/O timeout | Deadline |
@@ -64,15 +64,15 @@
 //!
 //! # TLS and proxies
 //!
-//! The recorder and reqwest use `webpki-roots` and `aws-lc-rs`, independently of the operating system
-//! trust store and process-wide provider. Their `tls_config` setters accept replacement trust
-//! settings; both restrict ALPN to `http/1.1`. Wreq accepts a replacement certificate store through
-//! `tls_cert_store`. Default configurations verify certificates and hostnames.
+//! The recorder and reqwest use `webpki-roots` and `aws-lc-rs`, independently of the operating
+//! system trust store and process-wide provider. Their `tls_config` setters accept replacement
+//! trust settings; both restrict ALPN to `http/1.1`. Wreq accepts a replacement certificate store
+//! through `tls_cert_store`. Default configurations verify certificates and hostnames.
 //!
 //! All clients accept `socks5://` for local DNS and `socks5h://` for proxy DNS. The default port is
 //! 1080. Username and password credentials are percent-encoded, for example
-//! `socks5h://user:p%40ssword@host:1080`. Other proxy schemes are rejected. Proxy failures never fall
-//! back to direct connections, and SOCKS negotiation is excluded from the captured messages.
+//! `socks5h://user:p%40ssword@host:1080`. Other proxy schemes are rejected. Proxy failures never
+//! fall back to direct connections, and SOCKS negotiation is excluded from the captured messages.
 //!
 //! ```no_run
 //! use archivindex_http_client::recorder::Recorder;
@@ -270,9 +270,10 @@ pub enum TlsVersion {
 /// distinguishes exact from reconstructed bytes; [`http_protocol`](Self::http_protocol) records
 /// the connection's protocol. Interim `1xx` responses are discarded.
 ///
-/// Use [`request_metadata`](Self::request_metadata) and [`response_metadata`](Self::response_metadata)
-/// to inspect headers, [`message_body`](Self::message_body) for the response bytes after the head,
-/// or [`entity_body`](Self::entity_body) to remove transfer framing while preserving content coding.
+/// Use [`request_metadata`](Self::request_metadata) and
+/// [`response_metadata`](Self::response_metadata) to inspect headers,
+/// [`message_body`](Self::message_body) for the response bytes after the head, or
+/// [`entity_body`](Self::entity_body) to remove transfer framing while preserving content coding.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Exchange {
     /// The requested URI.

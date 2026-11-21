@@ -17,8 +17,8 @@
 //! # Ok::<(), cargo_archivindex_build::Error>(())
 //! ```
 //!
-//! Pass a manifest path to select another workspace. [`sync_project`] changes files and returns both
-//! the changed paths and any remaining violations in [`SyncReport`]. Neither function runs the
+//! Pass a manifest path to select another workspace. [`sync_project`] changes files and returns
+//! both the changed paths and any remaining violations in [`SyncReport`]. Neither function runs the
 //! formatters, lints, or dependency checks whose configuration it validates.
 
 use std::fmt::{Display, Formatter};
