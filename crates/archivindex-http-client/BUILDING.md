@@ -11,13 +11,13 @@ the Archivindex checkout you use.
 
 ```toml
 [patch.crates-io]
-wreq = { git = "https://github.com/travisbrown/wreq", rev = "4567612d6e3f9410aad30f146b106ab253dc07c9" }
-wreq-util = { git = "https://github.com/travisbrown/wreq-util", rev = "69af0555e88cb2882de7a4250a40a828d7eb9a61" }
-btls = { git = "https://github.com/0x676e67/btls", rev = "3c1dd080ba617d78c63cd09285d2ce31abcdcbf9" }
-btls-sys = { git = "https://github.com/0x676e67/btls", rev = "3c1dd080ba617d78c63cd09285d2ce31abcdcbf9" }
-tokio-btls = { git = "https://github.com/0x676e67/btls", rev = "3c1dd080ba617d78c63cd09285d2ce31abcdcbf9" }
+wreq = { git = "https://github.com/travisbrown/wreq", rev = "c0292cadc1bb380f4d02fd17b0ca65e3f6f08ded" }
+wreq-util = { git = "https://github.com/travisbrown/wreq-util", rev = "5a799115eede08bdc4375d451491352b9eb63fee" }
+btls = { git = "https://github.com/0x676e67/btls", rev = "d88da9f11b2cc0384aae816f4aab103b783ca336" }
+btls-sys = { git = "https://github.com/0x676e67/btls", rev = "d88da9f11b2cc0384aae816f4aab103b783ca336" }
+tokio-btls = { git = "https://github.com/0x676e67/btls", rev = "d88da9f11b2cc0384aae816f4aab103b783ca336" }
 http2 = { git = "https://github.com/0x676e67/http2", rev = "ddb99c6db7222b1c3b9c72d1286b22b1dfb32918" }
-netty = { git = "https://github.com/0x676e67/netty", rev = "36df69717a27431973adfb582805a82863f17290" }
+netty = { git = "https://github.com/0x676e67/netty", rev = "bcf094a10daa51d0d47ba4d3cc7222ae8594ce76" }
 ```
 
 ## Validation
