@@ -17,6 +17,7 @@ archivindex-http-client = { path = "crates/archivindex-http-client" }
 archivindex-serde = { version = "0.1.0", path = "crates/archivindex-serde" }
 archivindex-test-support = { path = "crates/archivindex-test-support" }
 bounded-static = "0.8"
+cargo-platform = "0.3.3"
 cargo_metadata = "0.23"
 clap = { version = "4", features = ["derive"] }
 criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
@@ -53,7 +54,7 @@ url = "2"
 webpki-roots = "1"
 wiremock = "0.6.5"
 wreq = { version = "=0.16.1", default-features = false }
-wreq-util = { version = "=0.2.0", default-features = false }
+wreq-util = { version = "=0.2.1", default-features = false }
 
 [workspace.lints.rust]
 missing_docs = "deny"
@@ -70,14 +71,14 @@ missing_errors_doc = "allow"
 # Use the fork with capture hooks for both direct and transitive uses of wreq. Consuming workspaces
 # enabling wreq must repeat these patches; see crates/archivindex-http-client/BUILDING.md.
 # The TLS crates share one revision.
-wreq = { git = "https://github.com/travisbrown/wreq", rev = "c0292cadc1bb380f4d02fd17b0ca65e3f6f08ded" }
+wreq = { git = "https://github.com/travisbrown/wreq", rev = "e9c8922e22e9f2533df275f2b0b81f7b3ccbf3ae" }
 # Match the emulation profiles to the fork's TLS and HTTP/2 APIs.
-wreq-util = { git = "https://github.com/travisbrown/wreq-util", rev = "5a799115eede08bdc4375d451491352b9eb63fee" }
-btls = { git = "https://github.com/0x676e67/btls", rev = "d88da9f11b2cc0384aae816f4aab103b783ca336" }
-btls-sys = { git = "https://github.com/0x676e67/btls", rev = "d88da9f11b2cc0384aae816f4aab103b783ca336" }
-tokio-btls = { git = "https://github.com/0x676e67/btls", rev = "d88da9f11b2cc0384aae816f4aab103b783ca336" }
+wreq-util = { git = "https://github.com/travisbrown/wreq-util", rev = "659cb7787b62361923d4f5784c9673f79170fea4" }
+btls = { git = "https://github.com/0x676e67/btls", rev = "bfa08724cc51908c0697129ae73951361ec1a662" }
+btls-sys = { git = "https://github.com/0x676e67/btls", rev = "bfa08724cc51908c0697129ae73951361ec1a662" }
+tokio-btls = { git = "https://github.com/0x676e67/btls", rev = "bfa08724cc51908c0697129ae73951361ec1a662" }
 http2 = { git = "https://github.com/0x676e67/http2", rev = "ddb99c6db7222b1c3b9c72d1286b22b1dfb32918" }
-netty = { git = "https://github.com/0x676e67/netty", rev = "bcf094a10daa51d0d47ba4d3cc7222ae8594ce76" }
+netty = { git = "https://github.com/0x676e67/netty", rev = "921432bf5d3a7531d9764c4c0e81f9e5a29e5d0f" }
 
 [[workspace.metadata.archivindex-build.exemptions]]
 package = "archivindex-http-client"
