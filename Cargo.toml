@@ -16,7 +16,7 @@ archivindex-http = { version = "0.1.0", path = "crates/archivindex-http" }
 archivindex-http-client = { path = "crates/archivindex-http-client" }
 archivindex-serde = { version = "0.1.0", path = "crates/archivindex-serde" }
 archivindex-test-support = { path = "crates/archivindex-test-support" }
-bounded-static = "0.8"
+bounded-static = "0.9"
 cargo-platform = "0.3.3"
 cargo_metadata = "0.23"
 clap = { version = "4", features = ["derive"] }
